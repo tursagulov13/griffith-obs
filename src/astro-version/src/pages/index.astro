@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import App from '../components/App';
+---
+
+<Layout title="Griffith Observatory">
+	<main>
+		<!-- 
+            We use client:only="react" because the App component relies heavily on 
+            window events (resize, scroll, touch) and client-side state hooks 
+            that don't make sense to SSR in this specific scroll-hijacking context.
+        -->
+		<App client:only="react" />
+	</main>
+</Layout>
